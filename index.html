@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAHA GRAPHIC DESIGN | حلول تصميمية متكاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ====== متغيرات الألوان والأنماط الأساسية ====== */
+        :root {
+            --primary-black: #000000;
+            --primary-blue: #0a2463;
+            --dark-blue: #07142e;
+            --light-blue: #3e78b2;
+            --accent-blue: #5aa9e6;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --border-color: #eaeaea;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.7;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        /* ====== شريط اللغات ====== */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+        }
+        
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 6px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-btn.active {
+            background: var(--accent-blue);
+            color: var(--white);
+        }
+        
+        .lang-btn:hover:not(.active) {
+            background: rgba(90, 169, 230, 0.1);
+        }
+        
+        /* ====== الترويسة ====== */
+        .main-header {
+            background-color: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-black);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--accent-blue);
+        }
+        
+        .logo-tagline {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 2px;
+            font-weight: 400;
+        }
+        
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        .main-nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .main-nav a:hover {
+            color: var(--accent-blue);
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            left: 0;
+            bottom: 0;
+            transition: width 0.3s;
+        }
+        
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* ====== قسم البطل ====== */
+        .hero-section {
+            background: linear-gradient(rgba(7, 20, 46, 0.85), rgba(0, 0, 0, 0.85)),
+                        url('https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg') center/cover no-repeat fixed;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .hero-title {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--light-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* ====== قسم الخدمات ====== */
+        .services-section {
+            background-color: var(--light-gray);
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-black);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .service-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-image {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-image img {
+            transform: scale(1.05);
+        }
+        
+        .service-content {
+            padding: 30px;
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-black);
+            font-weight: 600;
+        }
+        
+        .service-card p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        
+        /* ====== قسم لماذا تختارنا ====== */
+        .why-us-section {
+            background-color: var(--white);
+        }
+        
+        .why-us-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .why-us-text {
+            padding-right: 30px;
+        }
+        
+        .why-us-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-black);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .why-us-text p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .feature-icon {
+            font-size: 2.2rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+        }
+        
+        .feature-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-black);
+            font-weight: 600;
+        }
+        
+        .feature-item p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .why-us-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .why-us-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* ====== قسم الابتكار ====== */
+        .innovation-section {
+            background-color: var(--dark-blue);
+            color: var(--white);
+        }
+        
+        .innovation-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .innovation-text {
+            padding-left: 30px;
+        }
+        
+        .innovation-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .innovation-text p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        
+        .innovation-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .innovation-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .innovation-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* ====== قسم الشهادات والشركاء ====== */
+        .partners-section {
+            background-color: var(--light-gray);
+        }
+        
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            align-items: center;
+            margin-top: 50px;
+        }
+        
+        .partner-item {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        
+        .partner-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .partner-icon {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+        }
+        
+        .partner-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-black);
+        }
+        
+        .partner-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* ====== قسم الوكالة ====== */
+        .agency-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .agency-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .agency-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .agency-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .agency-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+        
+        /* ====== قسم الاتصال ====== */
+        .contact-section {
+            background-color: var(--white);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary-black);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .contact-info p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        
+        .contact-details {
+            margin-top: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .contact-item i {
+            color: var(--accent-blue);
+            font-size: 1.3rem;
+            margin-left: 15px;
+            margin-top: 3px;
+            width: 24px;
+        }
+        
+        .contact-item div {
+            flex: 1;
+        }
+        
+        .contact-item strong {
+            display: block;
+            color: var(--primary-black);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .contact-item p {
+            color: var(--text-light);
+            margin: 0;
+            font-size: 1.05rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background: var(--accent-blue);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        .contact-form {
+            background: var(--light-gray);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-black);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-dark);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(90, 169, 230, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: var(--accent-blue);
+            color: var(--white);
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: var(--light-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(90, 169, 230, 0.3);
+        }
+        
+        /* ====== التذييل ====== */
+        .main-footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo span {
+            color: var(--accent-blue);
+        }
+        
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            font-weight: 600;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* ====== التجاوب مع الأجهزة المختلفة ====== */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .why-us-content,
+            .innovation-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .why-us-text {
+                padding-right: 0;
+            }
+            
+            .innovation-text {
+                padding-left: 0;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 15px 0;
+            }
+            
+            .header-container {
+                flex-direction: column;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .main-nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-section {
+                min-height: 70vh;
+                margin-top: 120px;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .innovation-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .language-switcher {
+                top: 10px;
+                right: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-padding {
+                padding: 70px 0;
+            }
+            
+            .contact-form {
+                padding: 25px;
+            }
+            
+            .agency-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط اللغات -->
+    <div class="language-switcher">
+        <button class="lang-btn active" data-lang="ar">العربية</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="tr">Türkçe</button>
+    </div>
+    
+    <!-- الترويسة -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <span>TAHA</span> GRAPHIC DESIGN
+                <div class="logo-tagline">حلول تصميمية متكاملة</div>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#why-us">لماذا نحن</a></li>
+                    <li><a href="#portfolio">أعمالنا</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" id="heroTitle">شريكك الموثوق في التصميم الجرافيكي</h1>
+                <p class="hero-subtitle" id="heroSubtitle">استشارات تصميمية احترافية • منتجات بصرية متميزة • خدمات مهنية متكاملة</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">
+                        <i class="fas fa-palette"></i> <span id="ctaServices">اكتشف خدماتنا</span>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-comments"></i> <span id="ctaContact">اطلب استشارة مجانية</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section id="services" class="services-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="servicesTitle">خدماتنا</h2>
+                <p class="section-subtitle" id="servicesSubtitle">حلول احترافية مصممة خصيصاً لاحتياجات عملك في العالم الرقمي وما بعده</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.pexels.com/photos/837140/pexels-photo-837140.jpeg" alt="تصميم الهوية البصرية">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 id="service1Title">تصميم الهوية البصرية</h3>
+                        <p id="service1Desc">استشارات تصميم احترافية وخدمات وثائق شاملة للشركات والأفراد. نخلق هوية بصرية تعكس قيم علامتك التجارية وتجذب جمهورك المستهدف.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg" alt="تطوير مواقع الويب">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 id="service2Title">تطوير مواقع الويب</h3>
+                        <p id="service2Desc">اختيار متميز من مواقع الويب الاحترافية والحلول الرقمية المتقدمة. نطور مواقع سريعة، متجاوبة، ومحسّنة لمحركات البحث لتعزيز حضورك الرقمي.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg" alt="تصميم المواد التسويقية">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3 id="service3Title">تصميم المواد التسويقية</h3>
+                        <p id="service3Desc">خدمات الترجمة، الحلول التقنية، واستشارات الأعمال للشركات الناشئة والمؤسسات الراسخة. نقدم تصاميم إبداعية تجذب انتباه عملائك وتزيد من مبيعاتك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم لماذا تختارنا -->
+    <section id="why-us" class="why-us-section section-padding">
+        <div class="container">
+            <div class="why-us-content">
+                <div class="why-us-text">
+                    <h2 id="whyUsTitle">لماذا تختار TAHA GRAPHIC DESIGN؟</h2>
+                    <p id="whyUsDesc">نحن فريق من المصممين المحترفين الذين يجمعون بين الفن والتكنولوجيا لإنشاء حلول تصميمية مبتكرة تلبي أعلى معايير الجودة. خبرتنا تمتد لسنوات في مجال التصميم الجرافيكي وتطوير الويب.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h4 id="feature1Title">خبرة محلية ودولية</h4>
+                            <p id="feature1Desc">نعمل محلياً وندرك تماماً احتياجات السوق، مع قدرة على خدمة العملاء عالمياً.</p>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <h4 id="feature2Title">فريق متعدد اللغات</h4>
+                            <p id="feature2Desc">ناطقون أصليون للعربية، الإنجليزية، والتركية لضمان تواصل فعال مع جميع العملاء.</p>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h4 id="feature3Title">الابتكار أولاً</h4>
+                            <p id="feature3Desc">تقنيات متطورة ومنهجيات حديثة تلبي احتياجات أعمال الغد.</p>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <h4 id="feature4Title">جودة لا تقبل المساومة</h4>
+                            <p id="feature4Desc">نلتزم بأعلى معايير الجودة في كل مشروع ننفذه، من الفكرة إلى التسليم النهائي.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="why-us-image">
+                    <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg" alt="فريق التصميم">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الابتكار -->
+    <section class="innovation-section section-padding">
+        <div class="container">
+            <div class="innovation-content">
+                <div class="innovation-image">
+                    <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg" alt="التقنيات الحديثة">
+                </div>
+                
+                <div class="innovation-text">
+                    <h2 id="innovationTitle">الابتكار يلتقي بالإبداع</h2>
+                    <p id="innovationDesc">وجهات نظر جديدة مع حلول متطورة. ندمج أحدث التقنيات مع الإبداع البصري لتقديم تصاميم استثنائية تنافس على المستوى العالمي.</p>
+                    
+                    <div class="innovation-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="stat1Number">150+</div>
+                            <div class="stat-label" id="stat1Label">مشروع مكتمل</div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-number" id="stat2Number">98%</div>
+                            <div class="stat-label" id="stat2Label">رضا العملاء</div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-number" id="stat3Number">5+</div>
+                            <div class="stat-label" id="stat3Label">سنوات خبرة</div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-number" id="stat4Number">50+</div>
+                            <div class="stat-label" id="stat4Label">عميل راضٍ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الشهادات والشركاء -->
+    <section id="portfolio" class="partners-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="partnersTitle">موثوق به من قبل</h2>
+                <p class="section-subtitle" id="partnersSubtitle">نحن نتعاون مع شركاء موثوقين لتقديم التميز لعملائنا حول العالم</p>
+            </div>
+            
+            <div class="partners-grid">
+                <div class="partner-item">
+                    <div class="partner-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h4 id="partner1Title">شركات ناشئة</h4>
+                    <p id="partner1Desc">نساعد الشركات الناشئة في بناء هويتها البصرية من الصفر.</p>
+                </div>
+                
+                <div class="partner-item">
+                    <div class="partner-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h4 id="partner2Title">مؤسسات راسخة</h4>
+                    <p id="partner2Desc">نطور حلولاً تصميمية للمؤسسات الكبيرة لتحديث صورتها البصرية.</p>
+                </div>
+                
+                <div class="partner-item">
+                    <div class="partner-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h4 id="partner3Title">متاجر إلكترونية</h4>
+                    <p id="partner3Desc">نصمم واجهات جذابة وتحسن تجربة المستخدم للمتاجر الإلكترونية.</p>
+                </div>
+                
+                <div class="partner-item">
+                    <div class="partner-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 id="partner4Title">أفراد ومهنيون</h4>
+                    <p id="partner4Desc">نصمم هويات شخصية للمهنيين المستقلين ورواد الأعمال.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الوكالة -->
+    <section class="agency-section section-padding">
+        <div class="container">
+            <div class="agency-content">
+                <div class="agency-badge" id="agencyBadge">وكيل معتمد للتصميم</div>
+                <h2 class="agency-title" id="agencyTitle">وكيل رسمي للتصميم الجرافيكي</h2>
+                <p class="agency-subtitle" id="agencySubtitle">نحن فخورون بأن نكون وكلاء رسميين للتصميم الجرافيكي الاحترافي، حيث نقدم تصاميم أصلية وإبداعية لعملائنا الكرام. كل تصميم نقدمه ينفذ بدقة عالية ويعكس أحدث اتجاهات التصميم العالمية.</p>
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> <span id="agencyCta">استكشف أعمالنا</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاتصال -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="contactTitle">مستعد للبدء؟</h2>
+                <p class="section-subtitle" id="contactSubtitle">اتصل بنا اليوم للحصول على استشارة مجانية واكتشف كيف يمكننا مساعدة عملك على النمو.</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 id="contactInfoTitle">ابق على اتصال</h3>
+                    <p id="contactInfoDesc">نحن هنا لمساعدتك في إنجاز مشروعك التصميمي القادم. تواصل معنا عبر أي من القنوات التالية وسنرد عليك في أقرب وقت ممكن.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong id="emailLabel">البريد الإلكتروني:</strong>
+                                <p>salihtaha814@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <strong id="whatsappLabel">واتساب الأعمال:</strong>
+                                <p>+31 97005045816</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong id="hoursLabel">ساعات العمل:</strong>
+                                <p>الأحد - الخميس: 9 صباحاً - 6 مساءً</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong id="locationLabel">موقعنا:</strong>
+                                <p>نعمل عن بعد لخدمة عملائنا في جميع أنحاء العالم</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Behance">
+                            <i class="fab fa-behance"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Dribbble">
+                            <i class="fab fa-dribbble"></i>
+                        </a>
+                        <a href="#" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 id="formTitle">أرسل لنا رسالة</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" id="nameLabel">الاسم الكامل</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" id="emailFieldLabel">البريد الإلكتروني</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service" id="serviceLabel">نوع الخدمة المطلوبة</label>
+                            <select id="service" class="form-control" required>
+                                <option value="" selected disabled id="chooseService">اختر نوع الخدمة</option>
+                                <option value="identity" id="optIdentity">تصميم الهوية البصرية</option>
+                                <option value="website" id="optWebsite">تطوير موقع ويب</option>
+                                <option value="marketing" id="optMarketing">تصميم مواد تسويقية</option>
+                                <option value="consultation" id="optConsultation">استشارة تصميمية</option>
+                                <option value="other" id="optOther">خدمة أخرى</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" id="messageLabel">الرسالة</label>
+                            <textarea id="message" class="form-control" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i> <span id="submitText">إرسال الرسالة</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <span>TAHA</span> GRAPHIC DESIGN
+                    </div>
+                    <p class="footer-tagline" id="footerTagline">شريكك الموثوق في التصميم الجرافيكي. نحول الأفكار إلى واقع مرئي يعزز وجود علامتك التجارية.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 id="footerServicesTitle">خدماتنا</h4>
+                        <ul>
+                            <li><a href="#services">تصميم الهوية البصرية</a></li>
+                            <li><a href="#services">تطوير مواقع الويب</a></li>
+                            <li><a href="#services">تصميم المواد التسويقية</a></li>
+                            <li><a href="#services">استشارات تصميمية</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4 id="footerCompanyTitle">الشركة</h4>
+                        <ul>
+                            <li><a href="#home">الرئيسية</a></li>
+                            <li><a href="#why-us">من نحن</a></li>
+                            <li><a href="#portfolio">أعمالنا</a></li>
+                            <li><a href="#contact">اتصل بنا</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4 id="footerLegalTitle">معلومات قانونية</h4>
+                        <ul>
+                            <li><a href="#">سياسة الخصوصية</a></li>
+                            <li><a href="#">شروط الاستخدام</a></li>
+                            <li><a href="#">سياسة ملفات تعريف الارتباط</a></li>
+                            <li><a href="#">الإفصاح القانوني</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© <span id="currentYear">2023</span> TAHA GRAPHIC DESIGN. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- كود JavaScript -->
+    <script>
+        // ====== نظام الترجمة ======
+        const translations = {
+            ar: {
+                // الصفحة الرئيسية
+                heroTitle: "شريكك الموثوق في التصميم الجرافيكي",
+                heroSubtitle: "استشارات تصميمية احترافية • منتجات بصرية متميزة • خدمات مهنية متكاملة",
+                ctaServices: "اكتشف خدماتنا",
+                ctaContact: "اطلب استشارة مجانية",
+                
+                // الخدمات
+                servicesTitle: "خدماتنا",
+                servicesSubtitle: "حلول احترافية مصممة خصيصاً لاحتياجات عملك في العالم الرقمي وما بعده",
+                service1Title: "تصميم الهوية البصرية",
+                service1Desc: "استشارات تصميم احترافية وخدمات وثائق شاملة للشركات والأفراد. نخلق هوية بصرية تعكس قيم علامتك التجارية وتجذب جمهورك المستهدف.",
+                service2Title: "تطوير مواقع الويب",
+                service2Desc: "اختيار متميز من مواقع الويب الاحترافية والحلول الرقمية المتقدمة. نطور مواقع سريعة، متجاوبة، ومحسّنة لمحركات البحث لتعزيز حضورك الرقمي.",
+                service3Title: "تصميم المواد التسويقية",
+                service3Desc: "خدمات الترجمة، الحلول التقنية، واستشارات الأعمال للشركات الناشئة والمؤسسات الراسخة. نقدم تصاميم إبداعية تجذب انتباه عملائك وتزيد من مبيعاتك.",
+                
+                // لماذا تختارنا
+                whyUsTitle: "لماذا تختار TAHA GRAPHIC DESIGN؟",
+                whyUsDesc: "نحن فريق من المصممين المحترفين الذين يجمعون بين الفن والتكنولوجيا لإنشاء حلول تصميمية مبتكرة تلبي أعلى معايير الجودة. خبرتنا تمتد لسنوات في مجال التصميم الجرافيكي وتطوير الويب.",
+                feature1Title: "خبرة محلية ودولية",
+                feature1Desc: "نعمل محلياً وندرك تماماً احتياجات السوق، مع قدرة على خدمة العملاء عالمياً.",
+                feature2Title: "فريق متعدد اللغات",
+                feature2Desc: "ناطقون أصليون للعربية، الإنجليزية، والتركية لضمان تواصل فعال مع جميع العملاء.",
+                feature3Title: "الابتكار أولاً",
+                feature3Desc: "تقنيات متطورة ومنهجيات حديثة تلبي احتياجات أعمال الغد.",
+                feature4Title: "جودة لا تقبل المساومة",
+                feature4Desc: "نلتزم بأعلى معايير الجودة في كل مشروع ننفذه، من الفكرة إلى التسليم النهائي.",
+                
+                // الابتكار
+                innovationTitle: "الابتكار يلتقي بالإبداع",
+                innovationDesc: "وجهات نظر جديدة مع حلول متطورة. ندمج أحدث التقنيات مع الإبداع البصري لتقديم تصاميم استثنائية تنافس على المستوى العالمي.",
+                stat1Number: "150+",
+                stat1Label: "مشروع مكتمل",
+                stat2Number: "98%",
+                stat2Label: "رضا العملاء",
+                stat3Number: "5+",
+                stat3Label: "سنوات خبرة",
+                stat4Number: "50+",
+                stat4Label: "عميل راضٍ",
+                
+                // الشركاء
+                partnersTitle: "موثوق به من قبل",
+                partnersSubtitle: "نحن نتعاون مع شركاء موثوقين لتقديم التميز لعملائنا حول العالم",
+                partner1Title: "شركات ناشئة",
+                partner1Desc: "نساعد الشركات الناشئة في بناء هويتها البصرية من الصفر.",
+                partner2Title: "مؤسسات راسخة",
+                partner2Desc: "نطور حلولاً تصميمية للمؤسسات الكبيرة لتحديث صورتها البصرية.",
+                partner3Title: "متاجر إلكترونية",
+                partner3Desc: "نصمم واجهات جذابة وتحسن تجربة المستخدم للمتاجر الإلكترونية.",
+                partner4Title: "أفراد ومهنيون",
+                partner4Desc: "نصمم هويات شخصية للمهنيين المستقلين ورواد الأعمال.",
+                
+                // الوكالة
+                agencyBadge: "وكيل معتمد للتصميم",
+                agencyTitle: "وكيل رسمي للتصميم الجرافيكي",
+                agencySubtitle: "نحن فخورون بأن نكون وكلاء رسميين للتصميم الجرافيكي الاحترافي، حيث نقدم تصاميم أصلية وإبداعية لعملائنا الكرام. كل تصميم نقدمه ينفذ بدقة عالية ويعكس أحدث اتجاهات التصميم العالمية.",
+                agencyCta: "استكشف أعمالنا",
+                
+                // التواصل
+                contactTitle: "مستعد للبدء؟",
+                contactSubtitle: "اتصل بنا اليوم للحصول على استشارة مجانية واكتشف كيف يمكننا مساعدة عملك على النمو.",
+                contactInfoTitle: "ابق على اتصال",
+                contactInfoDesc: "نحن هنا لمساعدتك في إنجاز مشروعك التصميمي القادم. تواصل معنا عبر أي من القنوات التالية وسنرد عليك في أقرب وقت ممكن.",
+                emailLabel: "البريد الإلكتروني:",
+                whatsappLabel: "واتساب الأعمال:",
+                hoursLabel: "ساعات العمل:",
+                locationLabel: "موقعنا:",
+                formTitle: "أرسل لنا رسالة",
+                nameLabel: "الاسم الكامل",
+                emailFieldLabel: "البريد الإلكتروني",
+                serviceLabel: "نوع الخدمة المطلوبة",
+                chooseService: "اختر نوع الخدمة",
+                optIdentity: "تصميم الهوية البصرية",
+                optWebsite: "تطوير موقع ويب",
+                optMarketing: "تصميم مواد تسويقية",
+                optConsultation: "استشارة تصميمية",
+                optOther: "خدمة أخرى",
+                messageLabel: "الرسالة",
+                submitText: "إرسال الرسالة",
+                
+                // التذييل
+                footerTagline: "شريكك الموثوق في التصميم الجرافيكي. نحول الأفكار إلى واقع مرئي يعزز وجود علامتك التجارية.",
+                footerServicesTitle: "خدماتنا",
+                footerCompanyTitle: "الشركة",
+                footerLegalTitle: "معلومات قانونية"
+            },
+            en: {
+                heroTitle: "Your Trusted Partner in Graphic Design",
+                heroSubtitle: "Professional Design Consultations • Premium Visual Products • Integrated Professional Services",
+                ctaServices: "Discover Our Services",
+                ctaContact: "Request a Free Consultation",
+                
+                servicesTitle: "Our Services",
+                servicesSubtitle: "Professional solutions tailored specifically to your business needs in the digital world and beyond",
+                service1Title: "Visual Identity Design",
+                service1Desc: "Professional design consultations and comprehensive documentation services for businesses and individuals. We create visual identities that reflect your brand values and attract your target audience.",
+                service2Title: "Web Development",
+                service2Desc: "A premium selection of professional websites and advanced digital solutions. We develop fast, responsive, and SEO-optimized websites to enhance your digital presence.",
+                service3Title: "Marketing Material Design",
+                service3Desc: "Translation services, technical solutions, and business consultations for startups and established institutions. We provide creative designs that attract your customers' attention and increase your sales.",
+                
+                whyUsTitle: "Why Choose TAHA GRAPHIC DESIGN?",
+                whyUsDesc: "We are a team of professional designers who combine art and technology to create innovative design solutions that meet the highest quality standards. Our experience spans years in graphic design and web development.",
+                feature1Title: "Local & International Expertise",
+                feature1Desc: "We operate locally with full understanding of market needs, with the ability to serve clients globally.",
+                feature2Title: "Multilingual Team",
+                feature2Desc: "Native speakers of Arabic, English, and Turkish to ensure effective communication with all clients.",
+                feature3Title: "Innovation First",
+                feature3Desc: "Advanced technologies and modern methodologies to meet tomorrow's business needs.",
+                feature4Title: "Uncompromising Quality",
+                feature4Desc: "We commit to the highest quality standards in every project we undertake, from concept to final delivery.",
+                
+                innovationTitle: "Innovation Meets Creativity",
+                innovationDesc: "Fresh perspectives with cutting-edge solutions. We integrate the latest technologies with visual creativity to deliver exceptional designs that compete globally.",
+                stat1Number: "150+",
+                stat1Label: "Completed Projects",
+                stat2Number: "98%",
+                stat2Label: "Client Satisfaction",
+                stat3Number: "5+",
+                stat3Label: "Years of Experience",
+                stat4Number: "50+",
+                stat4Label: "Satisfied Clients",
+                
+                partnersTitle: "Trusted By",
+                partnersSubtitle: "We collaborate with trusted partners to deliver excellence to our clients worldwide",
+                partner1Title: "Startups",
+                partner1Desc: "We help startups build their visual identity from scratch.",
+                partner2Title: "Established Institutions",
+                partner2Desc: "We develop design solutions for large institutions to update their visual image.",
+                partner3Title: "E-commerce Stores",
+                partner3Desc: "We design attractive interfaces and improve user experience for online stores.",
+                partner4Title: "Individuals & Professionals",
+                partner4Desc: "We design personal identities for freelance professionals and entrepreneurs.",
+                
+                agencyBadge: "Certified Design Agent",
+                agencyTitle: "Official Graphic Design Agent",
+                agencySubtitle: "We are proud to be official agents for professional graphic design, offering original and creative designs to our valued clients. Every design we deliver is executed with high precision and reflects the latest global design trends.",
+                agencyCta: "Explore Our Work",
+                
+                contactTitle: "Ready to Get Started?",
+                contactSubtitle: "Contact us today for a free consultation and discover how we can help your business grow.",
+                contactInfoTitle: "Stay in Touch",
+                contactInfoDesc: "We're here to help you complete your next design project. Contact us through any of the following channels and we'll get back to you as soon as possible.",
+                emailLabel: "Email:",
+                whatsappLabel: "Business WhatsApp:",
+                hoursLabel: "Working Hours:",
+                locationLabel: "Our Location:",
+                formTitle: "Send us a Message",
+                nameLabel: "Full Name",
+                emailFieldLabel: "Email Address",
+                serviceLabel: "Required Service Type",
+                chooseService: "Choose Service Type",
+                optIdentity: "Visual Identity Design",
+                optWebsite: "Website Development",
+                optMarketing: "Marketing Material Design",
+                optConsultation: "Design Consultation",
+                optOther: "Other Service",
+                messageLabel: "Message",
+                submitText: "Send Message",
+                
+                footerTagline: "Your trusted partner in graphic design. We transform ideas into visual reality that enhances your brand presence.",
+                footerServicesTitle: "Our Services",
+                footerCompanyTitle: "Company",
+                footerLegalTitle: "Legal Information"
+            },
+            tr: {
+                heroTitle: "Grafik Tasarımda Güvenilir Partneriniz",
+                heroSubtitle: "Profesyonel Tasarım Danışmanlıkları • Premium Görsel Ürünler • Entegre Profesyonel Hizmetler",
+                ctaServices: "Hizmetlerimizi Keşfedin",
+                ctaContact: "Ücretsiz Danışmanlık Talep Edin",
+                
+                servicesTitle: "Hizmetlerimiz",
+                servicesSubtitle: "Dijital dünyada ve ötesinde işletme ihtiyaçlarınıza özel olarak hazırlanmış profesyonel çözümler",
+                service1Title: "Görsel Kimlik Tasarımı",
+                service1Desc: "İşletmeler ve bireyler için profesyonel tasarım danışmanlıkları ve kapsamlı belge hizmetleri. Marka değerlerinizi yansıtan ve hedef kitlenizi çeken görsel kimlikler oluşturuyoruz.",
+                service2Title: "Web Geliştirme",
+                service2Desc: "Profesyonel web siteleri ve gelişmiş dijital çözümlerden oluşan premium bir seçki. Dijital varlığınızı güçlendirmek için hızlı, duyarlı ve SEO optimize web siteleri geliştiriyoruz.",
+                service3Title: "Pazarlama Materyali Tasarımı",
+                service3Desc: "Startuplar ve yerleşik kurumlar için çeviri hizmetleri, teknik çözümler ve iş danışmanlıkları. Müşterilerinizin dikkatini çeken ve satışlarınızı artıran yaratıcı tasarımlar sunuyoruz.",
+                
+                whyUsTitle: "Neden TAHA GRAPHIC DESIGN'ı Seçmelisiniz?",
+                whyUsDesc: "Sanat ve teknolojiyi birleştirerek en yüksek kalite standartlarını karşılayan yenilikçi tasarım çözümleri oluşturan profesyonel tasarımcılardan oluşan bir ekibiz. Deneyimimiz grafik tasarım ve web geliştirme alanında yıllara yayılıyor.",
+                feature1Title: "Yerel ve Uluslararası Uzmanlık",
+                feature1Desc: "Piyasa ihtiyaçlarını tam anlamıyla kavrayarak yerel olarak faaliyet gösteriyor, aynı zamanda müşterilere küresel olarak hizmet verebiliyoruz.",
+                feature2Title: "Çok Dilli Ekip",
+                feature2Desc: "Tüm müşterilerle etkili iletişimi sağlamak için ana dili Arapça, İngilizce ve Türkçe olan ekip üyeleri.",
+                feature3Title: "Önce İnovasyon",
+                feature3Desc: "Yarının iş ihtiyaçlarını karşılamak için gelişmiş teknolojiler ve modern metodolojiler.",
+                feature4Title: "Kaliteden Ödün Vermeyen",
+                feature4Desc: "Kavramdan nihai teslimata kadar üstlendiğimiz her projede en yüksek kalite standartlarına bağlı kalıyoruz.",
+                
+                innovationTitle: "İnovasyon Yaratıcılıkla Buluşuyor",
+                innovationDesc: "Çığır açan çözümlerle taze bakış açıları. En son teknolojileri görsel yaratıcılıkla birleştirerek küresel düzeyde rekabet eden olağanüstü tasarımlar sunuyoruz.",
+                stat1Number: "150+",
+                stat1Label: "Tamamlanan Proje",
+                stat2Number: "98%",
+                stat2Label: "Müşteri Memnuniyeti",
+                stat3Number: "5+",
+                stat3Label: "Yıllık Deneyim",
+                stat4Number: "50+",
+                stat4Label: "Memnun Müşteri",
+                
+                partnersTitle: "Güvenilen",
+                partnersSubtitle: "Dünya çapındaki müşterilerimize mükemmelliği sunmak için güvenilir ortaklarla işbirliği yapıyoruz",
+                partner1Title: "Startuplar",
+                partner1Desc: "Startupların görsel kimliklerini sıfırdan inşa etmelerine yardımcı oluyoruz.",
+                partner2Title: "Yerleşik Kurumlar",
+                partner2Desc: "Büyük kurumların görsel imajlarını güncellemek için tasarım çözümleri geliştiriyoruz.",
+                partner3Title: "E-ticaret Mağazaları",
+                partner3Desc: "Çevrimiçi mağazalar için çekici arayüzler tasarlıyor ve kullanıcı deneyimini iyileştiriyoruz.",
+                partner4Title: "Bireyler ve Profesyoneller",
+                partner4Desc: "Serbest çalışan profesyoneller ve girişimciler için kişisel kimlikler tasarlıyoruz.",
+                
+                agencyBadge: "Sertifikalı Tasarım Ajanı",
+                agencyTitle: "Resmi Grafik Tasarım Ajanı",
+                agencySubtitle: "Profesyonel grafik tasarım için resmi ajanlar olmaktan gurur duyuyoruz. Değerli müşterilerimize orijinal ve yaratıcı tasarımlar sunuyoruz. Sunduğumuz her tasarım yüksek hassasiyetle uygulanır ve en son küresel tasarım trendlerini yansıtır.",
+                agencyCta: "Çalışmalarımızı Keşfedin",
+                
+                contactTitle: "Başlamaya Hazır mısınız?",
+                contactSubtitle: "Ücretsiz bir danışmanlık için bugün bizimle iletişime geçin ve işinizin büyümesine nasıl yardımcı olabileceğimizi keşfedin.",
+                contactInfoTitle: "İletişimde Kalın",
+                contactInfoDesc: "Bir sonraki tasarım projenizi tamamlamanıza yardımcı olmak için buradayız. Aşağıdaki kanallardan herhangi biri aracılığıyla bizimle iletişime geçin, en kısa sürede size dönüş yapacağız.",
+                emailLabel: "E-posta:",
+                whatsappLabel: "İş WhatsApp:",
+                hoursLabel: "Çalışma Saatleri:",
+                locationLabel: "Konumumuz:",
+                formTitle: "Bize Mesaj Gönderin",
+                nameLabel: "Tam Ad",
+                emailFieldLabel: "E-posta Adresi",
+                serviceLabel: "İstenen Hizmet Türü",
+                chooseService: "Hizmet Türü Seçin",
+                optIdentity: "Görsel Kimlik Tasarımı",
+                optWebsite: "Web Sitesi Geliştirme",
+                optMarketing: "Pazarlama Materyali Tasarımı",
+                optConsultation: "Tasarım Danışmanlığı",
+                optOther: "Diğer Hizmet",
+                messageLabel: "Mesaj",
+                submitText: "Mesajı Gönder",
+                
+                footerTagline: "Grafik tasarımda güvenilir partneriniz. Fikirleri marka varlığınızı geliştiren görsel gerçekliğe dönüştürüyoruz.",
+                footerServicesTitle: "Hizmetlerimiz",
+                footerCompanyTitle: "Şirket",
+                footerLegalTitle: "Yasal Bilgiler"
+            }
+        };
+
+        const langButtons = document.querySelectorAll('.lang-btn');
+        
+        function switchLanguage(lang) {
+            // تحديث جميع النصوص
+            for (const [elementId, text] of Object.entries(translations[lang])) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    element.textContent = text;
+                }
+            }
+            
+            // تحديث حالة أزرار اللغة
+            langButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // تغيير اتجاه الصفحة
+            if (lang === 'en') {
+                document.documentElement.setAttribute('dir', 'ltr');
+            } else {
+                document.documentElement.setAttribute('dir', 'rtl');
+            }
+            
+            // تغيير لغة الصفحة
+            document.documentElement.setAttribute('lang', lang);
+            
+            // تحديث محتوى الإحصائيات
+            document.getElementById('stat1Number').textContent = translations[lang].stat1Number;
+            document.getElementById('stat2Number').textContent = translations[lang].stat2Number;
+            document.getElementById('stat3Number').textContent = translations[lang].stat3Number;
+            document.getElementById('stat4Number').textContent = translations[lang].stat4Number;
+        }
+
+        // تفعيل أزرار اللغة
+        langButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const selectedLang = this.getAttribute('data-lang');
+                switchLanguage(selectedLang);
+            });
+        });
+
+        // ====== التنقل السلس ======
+        document.querySelectorAll('.main-nav a, .footer-column a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                // إذا كان الرابط يشير إلى قسم في الصفحة الحالية
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = href;
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerHeight = document.querySelector('.main-header').offsetHeight;
+                        const targetPosition = targetElement.offsetTop - headerHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // ====== نموذج الاتصال ======
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // جمع بيانات النموذج
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value
+            };
+            
+            // هنا يمكنك إضافة كود إرسال النموذج إلى الخادم
+            // مثلاً باستخدام Fetch API أو XMLHttpRequest
+            
+            // عرض رسالة نجاح
+            const currentLang = document.querySelector('.lang-btn.active').getAttribute('data-lang');
+            let successMessage = '';
+            
+            if (currentLang === 'ar') {
+                successMessage = 'شكراً لتواصلك معنا! تم استلام رسالتك وسنرد عليك في أقرب وقت ممكن.';
+            } else if (currentLang === 'en') {
+                successMessage = 'Thank you for contacting us! Your message has been received and we will get back to you as soon as possible.';
+            } else {
+                successMessage = 'Bizimle iletişime geçtiğiniz için teşekkürler! Mesajınız alındı ve en kısa sürede size dönüş yapacağız.';
+            }
+            
+            alert(successMessage);
+            
+            // إعادة تعيين النموذج
+            this.reset();
+        });
+
+        // ====== تحديث سنة التذييل ======
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // ====== تهيئة الصفحة ======
+        window.addEventListener('DOMContentLoaded', function() {
+            // تعيين اللغة الافتراضية
+            switchLanguage('ar');
+            
+            // إضافة تأثير التمرير للترويسة
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('.main-header');
+                if (window.scrollY > 100) {
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                    header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                } else {
+                    header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+                    header.style.backgroundColor = 'var(--white)';
+                }
+            });
+            
+            // إضافة تأثيرات للبطاقات عند التمرير
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity='1';
+                        entry.target.style.transform='translateY(0)';
+                    }
+                });
+            },observerOptions);
+            document.querySelectorALL('.service-card,.feature-item,.partner-item').forEach(el=>{
+                el.style.opacity='0';
+                el.style.transform='translateY(20px)';
+                el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+            console.log('موقع TAHA GRAPHIC DESIGN اجازة عمل');
+        
+            });
+            </script>
+            </body>
+            </html>
+            
